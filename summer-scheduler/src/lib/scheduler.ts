@@ -52,30 +52,7 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-function pickActivity(
-  pool: Activity[],
-  lastCategory: string | null,
-  usedIds: Set<string>,
-  screenMinutesUsed: number,
-  preferredCategories?: Activity['category'][],
-): Activity | null {
-  let candidates = pool.filter(a => {
-    if (usedIds.has(a.id)) return false;
-    if (a.category === lastCategory) return false;
-    if (a.category === 'screen' && screenMinutesUsed >= 60) return false;
-    return true;
-  });
-
-  if (preferredCategories && preferredCategories.length > 0) {
-    const preferred = candidates.filter(a => preferredCategories.includes(a.category));
-    if (preferred.length > 0) candidates = preferred;
-  }
-
-  if (candidates.length === 0) return null;
-  return candidates[Math.floor(Math.random() * candidates.length)];
-}
-
-export function generateSchedule(date: string, customBlocks: ScheduleBlock[] = [], lockedBlocks: ScheduleBlock[] = []): ScheduleBlock[] {
+export function generateSchedule(_date: string, customBlocks: ScheduleBlock[] = [], lockedBlocks: ScheduleBlock[] = []): ScheduleBlock[] {
   const blocks: ScheduleBlock[] = [];
 
   // Place fixed blocks
